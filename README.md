@@ -8,7 +8,7 @@ The architecture documents are full references, with system views, operating mec
 
 **MCP-Azure Gateway (design)** — MCP-Azure Gateway is an architecture design for an MCP (Model Context Protocol) gateway through which company AI assistants access an organization's internal systems. The design places Azure Front Door Premium with Private Link in front of Azure Container Apps, uses Microsoft Entra ID as the authorization server, Cosmos DB for the skill catalog, Managed Redis for cache, session and rate-limit data, and OpenTelemetry with Application Insights for observability. The documentation consists of 13 text documents, 22 diagrams (Mermaid source with SVG rendering) and 3 machine-readable contracts (one OpenAPI file and two JSON Schemas), and includes 23 architecture decision records (ADR-001 to ADR-023). According to its README, the documentation is version 1.0, dated 2026-09-17, status "Draft" ("Návrh"), ready for comments and approval, not for production deployment without further review. The design has not been implemented. The documents are in Czech.
 
-Documents: [Design documentation (Czech)](mcp-azure-gateway-design/00-README.md) · [Diagram atlas (HTML — download the folder and open locally)](mcp-azure-gateway-design/index.html) · [ADRs](mcp-azure-gateway-design/09-adr-a-zdroje.md) · [Contracts](mcp-azure-gateway-design/kontrakty/README.md)
+Documents: [Design documentation (Czech)](mcp-azure-gateway-design/00-README.md) · [Diagram atlas (HTML, opens in the browser)](https://martinzdimera.github.io/azure-ai-portfolio/mcp-azure-gateway-design/) · [ADRs](mcp-azure-gateway-design/09-adr-a-zdroje.md) · [Contracts](mcp-azure-gateway-design/kontrakty/README.md)
 
 <details><summary>What the documentation covers</summary>
 

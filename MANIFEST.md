@@ -4,7 +4,7 @@ Every document here is a sanitized public edition, built from a versioned source
 checked by an automated gate before publication. The gate is fail-closed: a single
 failed check blocks the upload.
 
-**Package:** v2.3 · **Built:** 2026-11-22 · **Gate result:** 10/10 PDF documents passed
+**Package:** v2.4 · **Built:** 2026-11-22 · **Gate result:** 10/10 PDF documents passed
 
 | # | File | Version | Pages | SHA-256 |
 |---|---|---|---:|---|
@@ -17,7 +17,7 @@ failed check blocks the upload.
 | 8 | `hyperv-phase2-case-sheet-v1.0.pdf` | v1.0 (phase in progress) | 5 | `029e420558bbab60e885ec8182d672e0fd626bba7d7355a78b8d385878d41e91` |
 | 9 | `fleetguard-delivery-mechanics-v1.0.pdf` | v1.0 Public Edition | 12 | `1e6dbcb3f443bfe999d3ee231eba5f0225c84db6aff59459fce67c370c20e600` |
 | 10 | `Deep-Research-apparatus-reference-v3.0-public-EN.pdf` | v3.0 (English) | 15 | `4f2f507d6f4b52ba5b7dfab9f080fe0659af0193a0b708df485fc198d11401ee` |
-| 11 | `mcp-azure-gateway-design/` | v1.0 design documentation (Draft), 62 files, 3862717 bytes | — | `index.html`: `3e6131a4dcaa59fef0de1616d737c1c8680a985fc2ff6424ea5fd2536e614e34`; file list: `088de0463ab365b4d081647404a34d8940247d4b6484e09f16a8f596bd1d29b5` |
+| 11 | `mcp-azure-gateway-design/` | v1.0 design documentation (Draft), 62 files, 3863237 bytes | — | `index.html`: `a72020512dd735d8053617227e1fc4a4bfbf1098537418b923f67ddbcbdcedee`; file list: `658edd4c4942a15de217dc6b61c8485de37206acf460f49e9c65dcd14fca31c8` |
 | 12 | `FleetGuard_ARCHITECTURE_REFERENCE_v1.0-public.pdf` | v1.0 Public Edition | 49 | `ebb169ded45bbb9d6ca89e889f85f3fe210f272052829243bd91fb82570e8b8f` |
 
 Verify any file with `shasum -a 256 <file>`.
@@ -30,7 +30,7 @@ documentation published as written (Markdown, Mermaid/SVG diagrams, machine-read
 one HTML file). The PDF checks below do not apply to it; it was checked for client identifiers, and
 its HTML file for externally loaded resources. In package v2.0 two lines of one document in
 item 11 were edited to remove references to unpublished working files; the documentation version
-label stays 1.0. Item 4 (FleetGuard case sheet v2.4) was withdrawn in package v2.3; the FleetGuard architecture reference (item 12) replaces it.
+label stays 1.0. Item 4 (FleetGuard case sheet v2.4) was withdrawn in package v2.3; the FleetGuard architecture reference (item 12) replaces it. Package v2.4 adds GitHub Pages hosting for item 11: a root `.nojekyll` file and a root `index.html` that redirects to the repository, and a short script in the atlas that opens linked Markdown sources in the repository view.
 
 ## Pre-publication checks
 

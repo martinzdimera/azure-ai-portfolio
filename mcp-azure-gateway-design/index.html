@@ -2122,5 +2122,16 @@ html, body { max-width: 100%; overflow-x: hidden; }
   });
 })();
 </script>
+<script>
+/* When served from GitHub Pages, open linked Markdown and Mermaid sources in the repository view. */
+(function () {
+  if (!/\.github\.io$/.test(window.location.hostname)) return;
+  var repoDir = 'https://github.com/martinzdimera/azure-ai-portfolio/blob/main/mcp-azure-gateway-design/';
+  document.querySelectorAll('a[href^="./"]').forEach(function (a) {
+    var target = a.getAttribute('href');
+    if (/\.(md|mmd)(#.*)?$/.test(target)) a.setAttribute('href', repoDir + target.slice(2));
+  });
+})();
+</script>
 </body>
 </html>
