@@ -97,9 +97,9 @@ Documents: [Architecture reference v2.0](FactoryFW_ARCHITECTURE_REFERENCE_v2.0-p
 
 </details>
 
-**FleetGuard** — A multi-tenant SaaS product, developed with Factory FW as the framework's first measured pilot. The product documents vehicle-fleet damage through an offline-capable web application. The case sheet describes a stalled AI-prototyped project taken over from its previous author and delivered with the agentic framework: ~5 weeks, 93 commits, 22 merged PRs, application code not written by hand; human approvals at every gate. It also covers verification (a 385-test suite, two production walkthrough rounds) and a pre-production readiness assessment of my own delivery. The architecture reference covers system context, building blocks, runtime and deployment views, cross-cutting concepts, architecture decisions, quality requirements, and risks and technical debt.
+**FleetGuard** — A multi-tenant SaaS product in production use, developed with Factory FW as the framework's first measured pilot. The product documents vehicle-fleet damage through an offline-capable web application. The architecture reference covers system context, building blocks, runtime and deployment views, cross-cutting concepts, architecture decisions, quality requirements, and risks and technical debt. The delivery-mechanics document reconstructs from repository records how the framework governed the pilot stage by stage.
 
-Documents: [Architecture reference v1.0](FleetGuard_ARCHITECTURE_REFERENCE_v1.0-public.pdf) · [Case sheet v2.4](fleetguard-case-sheet-v2.4.pdf) · [Delivery mechanics](fleetguard-delivery-mechanics-v1.0.pdf)
+Documents: [Architecture reference v1.0](FleetGuard_ARCHITECTURE_REFERENCE_v1.0-public.pdf) · [Delivery mechanics](fleetguard-delivery-mechanics-v1.0.pdf)
 
 <details><summary>What the document covers</summary>
 
@@ -117,12 +117,6 @@ Documents: [Architecture reference v1.0](FleetGuard_ARCHITECTURE_REFERENCE_v1.0-
 - Reference: Risks and technical debt — Risks and limitations, Failure responses.
 - Reference: View correspondence and traceability — Viewpoints and concerns, Correspondences and known inconsistencies.
 - Reference: Glossary — Terms and identifiers.
-- Case sheet: Context — Product purpose, inherited condition and recovered requirements.
-- Case sheet: Approach — Design gates, staged delivery, independent review and resumable state.
-- Case sheet: Delivery, measured from the repository — Implemented capabilities, development history and recorded human interventions.
-- Case sheet: Verification, measured after deployment — Walkthroughs, authorization checks, test evidence and unresolved defects.
-- Case sheet: Pre-production readiness assessment — Historical operational gaps, evidence requirements and hardening priorities.
-- Case sheet: Why it matters — Delivery controls and requirements examined against recorded evidence.
 - Delivery mechanics: Design phase G0–G3; Stage-by-stage account S1–S7 — Design approvals, stage outcomes, amendments and review evidence.
 - Delivery mechanics: What broke and how it fed back; Numbers — Failures, corrections carried forward and repository measurements.
 

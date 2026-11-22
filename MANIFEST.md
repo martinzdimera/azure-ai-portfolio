@@ -4,14 +4,13 @@ Every document here is a sanitized public edition, built from a versioned source
 checked by an automated gate before publication. The gate is fail-closed: a single
 failed check blocks the upload.
 
-**Package:** v2.2 · **Built:** 2026-11-19 · **Gate result:** 11/11 PDF documents passed
+**Package:** v2.3 · **Built:** 2026-11-22 · **Gate result:** 10/10 PDF documents passed
 
 | # | File | Version | Pages | SHA-256 |
 |---|---|---|---:|---|
 | 1 | `UDF2_ARCHITECTURE_REFERENCE_v4.0-public.pdf` | v4.0 Public Edition | 71 | `556c57d95e331bbb7125325c9d0fb1aba9719623c459a918343dcee249e4615d` |
 | 2 | `AutoDoc_FW_ARCHITECTURE_v3-public.pdf` | v3 Public Edition (corrected edition) | 25 | `c1ffcc447543db32dd82a146ed849a0c8a12f27e09867601996549fa3ef44a5a` |
 | 3 | `FactoryFW_ARCHITECTURE_REFERENCE_v2.0-public.pdf` | v2.0 Public Edition | 67 | `d0af2c7e30eb494c583ec3474fdd17518157699f68cb2f20a469a9dae7449b99` |
-| 4 | `fleetguard-case-sheet-v2.4.pdf` | v2.4 | 3 | `408fc2939ca9b000bba564a29792da01fa3b274e12911586d9fcd6da725404db` |
 | 5 | `Deep-Research-Martins_v2.2-public-EN.pdf` | v2.1.2 + v2.2 wave 1 | 10 | `1517cb9458efcf12b07496a3c66c41c026f22a395bf4bc9efb36675dd571f26f` |
 | 6 | `Deep-Research-Martins_v2.2-public.pdf` | v2.1.2 + v2.2 wave 1 (Czech) | 10 | `6c955ba19171dbf1541418924a9e2ca7b6ca923a922d8cc329eadedfb956ef0f` |
 | 7 | `hyperv-recovery-case-sheet-v1.1.pdf` | v1.1 | 5 | `dad7f20bb3b25bfb30f95c5d95e4b4865c30ddfe654ecbd0326f0e360b9afa18` |
@@ -31,7 +30,7 @@ documentation published as written (Markdown, Mermaid/SVG diagrams, machine-read
 one HTML file). The PDF checks below do not apply to it; it was checked for client identifiers, and
 its HTML file for externally loaded resources. In package v2.0 two lines of one document in
 item 11 were edited to remove references to unpublished working files; the documentation version
-label stays 1.0.
+label stays 1.0. Item 4 (FleetGuard case sheet v2.4) was withdrawn in package v2.3; the FleetGuard architecture reference (item 12) replaces it.
 
 ## Pre-publication checks
 
