@@ -2,11 +2,15 @@
 
 Azure platform architect for regulated environments. This repository holds sanitized public editions of documents from my work.
 
+**How to read this portfolio.** These documents show how I approach architecture problems across different use cases: how I frame a problem, weigh options and record decisions. They are not a list of delivered enterprise projects; my delivery history is in my CV.
+
 The architecture documents are full references, with system views, operating mechanisms, validation evidence and limitations; case sheets record particular deliveries and their outcomes. The summaries below explain what each item is and what its documents contain, so readers can choose which reference to open. Sections move from Azure platform architecture and internal project tooling to the delivery framework and its products, followed by the research apparatus and operational references.
 
 ### Azure platform architecture
 
 **MCP-Azure Gateway (design)** — MCP-Azure Gateway is an architecture design for an MCP (Model Context Protocol) gateway through which company AI assistants access an organization's internal systems. The design places Azure Front Door Premium with Private Link in front of Azure Container Apps, uses Microsoft Entra ID as the authorization server, Cosmos DB for the skill catalog, Managed Redis for cache, session and rate-limit data, and OpenTelemetry with Application Insights for observability. The documentation consists of 13 text documents, 22 diagrams (Mermaid source with SVG rendering) and 3 machine-readable contracts (one OpenAPI file and two JSON Schemas), and includes 23 architecture decision records (ADR-001 to ADR-023). According to its README, the documentation is version 1.0, dated 2026-09-17, status "Draft" ("Návrh"), ready for comments and approval, not for production deployment without further review. The design has not been implemented. The documents are in Czech.
+
+**Status and scope.** This is a draft: a concept for a non-standard requirement, namely giving AI assistants from external providers governed access to an organization's internal systems, with every request authorized and routed according to the individual user's permissions. It is the basis for a client-specific implementation that is being prepared and is not public. Vendor-specific details (Microsoft Entra ID, the MCP client requirements of Anthropic and OpenAI) are therefore not kept current here, and some of them are inaccurate.
 
 Documents: [Design documentation (Czech)](mcp-azure-gateway-design/00-README.md) · [Diagram atlas (PDF, 22 diagrams)](MCP-Azure-Gateway_DIAGRAM_ATLAS_v1.0-public.pdf) · [ADRs](mcp-azure-gateway-design/09-adr-a-zdroje.md) · [Contracts](mcp-azure-gateway-design/kontrakty/README.md)
 
