@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://mcp.contoso.com/schemas/audit-event/v1.json",
   "title": "MCP Gateway Audit Event v1",
-  "description": "Formalizace auditního záznamu jednoho tool invocation. Pole a jejich význam jsou popsané v 04-datova-architektura.md §6.1 (rozšířené schéma) a jejich bezpečnostně závazné chování v 07-bezpecnost-a-autorizace.md §11 — tento soubor jen formalizuje totéž jako strojově validovatelné schéma, žádné pole zde nepřidává ani neodebírá. Hash se počítá nad polem schemaVersion a všemi ostatními poli kromě prevHash a hash samotných (JCS/RFC 8785 kanonizace, viz 04 §6.2).",
+  "description": "Formalizace auditního záznamu jednoho tool invocation. Pole a jejich význam jsou popsané v 04-datova-architektura.md §6.1 (rozšířené schéma) a jejich bezpečnostně závazné chování v 07-bezpecnost-a-autorizace.md §11 – tento soubor jen formalizuje totéž jako strojově validovatelné schéma, žádné pole zde nepřidává ani neodebírá. Hash se počítá nad polem schemaVersion a všemi ostatními poli kromě prevHash a hash samotných (JCS/RFC 8785 kanonizace, viz 04 §6.2).",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -51,7 +51,7 @@
       "required": ["oid", "tid", "roles", "authMethod"],
       "properties": {
         "oid": { "type": "string", "description": "Entra object id volajícího principálu." },
-        "upn": { "type": "string", "description": "User principal name — přímo identifikující PII, podléhá redakci/crypto-shreddingu (04 §7)." },
+        "upn": { "type": "string", "description": "User principal name – přímo identifikující PII, podléhá redakci/crypto-shreddingu (04 §7)." },
         "tid": { "type": "string", "description": "Entra tenant id." },
         "appId": { "type": "string", "description": "Client app id (connector), pokud je relevantní pro daný authMethod." },
         "roles": {
@@ -84,7 +84,7 @@
         "argumentsHash": {
           "type": "string",
           "pattern": "^sha256:[0-9a-f]{64}$",
-          "description": "Hash syrových (neredigovaných) argumentů, spočtený dříve v execution/ orchestrátoru — použitelný pro detekci replaye i když obsah není vidět."
+          "description": "Hash syrových (neredigovaných) argumentů, spočtený dříve v execution/ orchestrátoru – použitelný pro detekci replaye i když obsah není vidět."
         },
         "argumentsRedacted": {
           "type": "object",
@@ -145,7 +145,7 @@
         },
         "errorCode": {
           "type": ["string", "null"],
-          "description": "Null při outcome: success. Jinak buď hodnota DenyReason (autorizační odmítnutí), nebo aplikační chybový kód dle kanonické tabulky v 05-api-a-protokoly.md §3.3 (např. DOWNSTREAM_TIMEOUT, CIRCUIT_OPEN, RATE_LIMITED) — záměrně ponecháno jako otevřený string, ne uzavřený enum, protože tabulka v 05 kombinuje dvě číselné konvence a bude se rozšiřovat."
+          "description": "Null při outcome: success. Jinak buď hodnota DenyReason (autorizační odmítnutí), nebo aplikační chybový kód dle kanonické tabulky v 05-api-a-protokoly.md §3.3 (např. DOWNSTREAM_TIMEOUT, CIRCUIT_OPEN, RATE_LIMITED) – záměrně ponecháno jako otevřený string, ne uzavřený enum, protože tabulka v 05 kombinuje dvě číselné konvence a bude se rozšiřovat."
         }
       }
     },

@@ -1,4 +1,4 @@
-# 10 — Srovnání dvou nezávislých architektonických návrhů
+# 10 – Srovnání dvou nezávislých architektonických návrhů
 
 **Verze:** 1.0 · **Datum:** 2026-09-17 · **Stav:** Posudek
 **Předmět:** Návrh A = tato dokumentace (`00`–`09`). Návrh B = druhý, nezávisle vypracovaný návrh téhož zadání (není součástí této dokumentace).
@@ -9,7 +9,7 @@
 
 Na totéž zadání vznikly nezávisle dva kompletní architektonické návrhy. Tento dokument je porovnává. **Není to soutěž a nemá vítěze.** Dva nezávislé návrhy téhož zadání jsou vzácná příležitost: tam, kde se shodnou, je pravděpodobnější, že rozhodnutí je robustní a ne jen zvyk jednoho autora; tam, kde se rozejdou, leží buď skutečný kompromis, který musí rozhodnout zadavatel, nebo slepé místo jednoho z nich. Cílem je najít obojí.
 
-Metoda: (1) mapování rozhodnutí proti rozhodnutí bez ohledu na pojmenování v dokumentech; (2) u každého rozporu určení věcného důvodu — jiný předpoklad, jiná priorita, nebo chyba; (3) nezávislé ověření sporných tvrzení proti primárním zdrojům (MCP specifikace, Microsoft Learn, dokumentace Anthropic a OpenAI, npm a NuGet registry, Node.js release schedule).
+Metoda: (1) mapování rozhodnutí proti rozhodnutí bez ohledu na pojmenování v dokumentech; (2) u každého rozporu určení věcného důvodu – jiný předpoklad, jiná priorita, nebo chyba; (3) nezávislé ověření sporných tvrzení proti primárním zdrojům (MCP specifikace, Microsoft Learn, dokumentace Anthropic a OpenAI, npm a NuGet registry, Node.js release schedule).
 
 Kritéria: věcná správnost; úplnost vůči zadání; poctivost (je odděleno, co je požadavek, co návrh a co nepotvrzený předpoklad?); implementovatelnost; provozuschopnost a předatelnost internímu IT. Posuzuje se stejně přísně obojí; skutečnost, že návrh A je „náš", není argument.
 
@@ -26,7 +26,7 @@ Kritéria: věcná správnost; úplnost vůči zadání; poctivost (je odděleno
 | 5 | Identity provider | Entra ID jako jediný Authorization Server | Entra ID single-tenant, broker jako záložní brána | ano (primárně) | B má explicitní fallback, A ne |
 | 6 | Dynamic Client Registration | bez DCR, statické app registrations | bez DCR, předem registrované credentials | **ano** | Nezávislá shoda, potvrzeno zdroji |
 | 7 | Autorizační model | dvouvrstvý: app role → tool set, pak policy engine s parametrovými constrainty; deny > allow | konjunkce 7 podmínek vč. rollout a RuntimeBlock; důraz na objektové právo | částečně | Stejný princip, jiná granularita (§4.4) |
-| 8 | Downstream identita | OBO + Managed Identity, passthrough zakázán | tři pojmenované režimy `delegated_obo` / `managed_identity` / `legacy_secret` | ano (princip) | B z toho dělá atribut nástroje — přenositelnější |
+| 8 | Downstream identita | OBO + Managed Identity, passthrough zakázán | tři pojmenované režimy `delegated_obo` / `managed_identity` / `legacy_secret` | ano (princip) | B z toho dělá atribut nástroje – přenositelnější |
 | 9 | Úložiště katalogu | Cosmos DB for NoSQL + Managed Redis | Blob (neměnné balíčky) + Azure SQL (index, ukazatel) | ne | §4.8 |
 | 10 | Aktivace katalogu | atomický přepis `activePointer` | `EnvironmentPointer` + optimistic concurrency, `If-Match`, HTTP 412 | částečně | B má API kontrakt souběhu, A jen vlastnost úložiště |
 | 11 | Úložiště auditu | dual-sink Log Analytics + WORM Blob, **hash chain**, outbox | SQL append-only + outbox + WORM Blob, bez hash chainu | částečně | §4.7 |
@@ -47,11 +47,11 @@ Kritéria: věcná správnost; úplnost vůči zadání; poctivost (je odděleno
 
 Shoda dvou nezávisle vzniklých návrhů není důkaz, ale je to nenulový signál: dva autoři došli ke stejnému závěru z týchž veřejných zdrojů, aniž by se domluvili. Shodných bodů je devět a jsou to shodou okolností ty nejrizikovější.
 
-**APIM je downstream, ne vstupní brána.** Oba čtou zadání („forwards connector calls to the existing APIM layer") stejně. Ověřeno: dokumentace APIM sama varuje, že přístup k tělu odpovědi v MCP politikách spouští bufferování a rozbíjí streaming — přesně to, co by APIM na vstupu dělal.
+**APIM je downstream, ne vstupní brána.** Oba čtou zadání („forwards connector calls to the existing APIM layer") stejně. Ověřeno: dokumentace APIM sama varuje, že přístup k tělu odpovědi v MCP politikách spouští bufferování a rozbíjí streaming – přesně to, co by APIM na vstupu dělal.
 
 **Entra ID bez DCR.** Oba nezávisle zjistily, že Entra nenabízí RFC 7591 registration endpoint a klienti se registrují staticky. Odpovídá to i doporučení Anthropicu pro servery s vysokou návštěvností.
 
-**Skill nikdy nespouští kód.** Nejcitlivější rozhodnutí celého návrhu — skill repozitář je vstup s nízkou bariérou přispívání do procesu, který drží tokeny. Oba nezávisle dospěly ke stejnému zákazu. Nejsilnější signál srovnání; doporučuji prezentovat zadavateli jako pevné, nediskutovatelné rozhodnutí.
+**Skill nikdy nespouští kód.** Nejcitlivější rozhodnutí celého návrhu – skill repozitář je vstup s nízkou bariérou přispívání do procesu, který drží tokeny. Oba nezávisle dospěly ke stejnému zákazu. Nejsilnější signál srovnání; doporučuji prezentovat zadavateli jako pevné, nediskutovatelné rozhodnutí.
 
 **Existují dvě éry MCP protokolu.** Oba si všimly, že revize `2026-07-28` odstranila `initialize` handshake a sessions a zavedla metadata v každém požadavku, a oba z toho udělaly samostatné adaptéry, ne jen jiné číslo verze. Jednodušší návrh by zde selhal tiše.
 
@@ -63,7 +63,7 @@ Dále shoda na: Container Apps, GitHubu jako autoritě definic s runtime čtení
 
 ## 4. Kde se rozcházejí
 
-### 4.1 Stavovost legacy éry — nejpodceněnější rozdíl
+### 4.1 Stavovost legacy éry – nejpodceněnější rozdíl
 
 **A** implementuje éru A plnohodnotně: vydává `Mcp-Session-Id`, drží session store v Redis a v ADR-001 to uvádí jako nutnost. **B** v profilu L žádné session ID nevydává a sticky sessions nepoužívá.
 
@@ -71,7 +71,7 @@ Dále shoda na: Container Apps, GitHubu jako autoritě definic s runtime čtení
 
 **Kdo má pravdu:** B. Specifikace `2025-11-25` (Session Management) říká, že server **MAY** přidělit session ID. Server éry A musí přijmout a zodpovědět `initialize`, ale nemusí si mezi požadavky nic pamatovat. Tvrzená nutnost v ADR-001 je nesprávná.
 
-**Riziko horší volby:** session store je komponenta navíc v kritické cestě, další stav k obnově po restartu, další zdroj nedostupnosti v SLO řetězci a další věc k provozování po předání — bez protihodnoty. Zároveň zbytečně tlačí na Premium ingress a dlouhé idle timeouty s vlastním cenovým dopadem.
+**Riziko horší volby:** session store je komponenta navíc v kritické cestě, další stav k obnově po restartu, další zdroj nedostupnosti v SLO řetězci a další věc k provozování po předání – bez protihodnoty. Zároveň zbytečně tlačí na Premium ingress a dlouhé idle timeouty s vlastním cenovým dopadem.
 
 **Doporučení:** převzít přístup B. V ADR-001 přeformulovat éru A na bezstavovou obsluhu, Redis ponechat jen pro rate limit a idempotenci. Tím padá i hlavní argument pro Premium ingress (ADR-004), který lze degradovat na „volitelné, pokud zátěžový test ukáže potřebu".
 
@@ -79,21 +79,21 @@ Dále shoda na: Container Apps, GitHubu jako autoritě definic s runtime čtení
 
 Oba mají APIM downstream; rozdíl je ve vstupu. **A** staví Front Door Premium s WAF a Private Link originem do Container Apps (doloženo: Private Link origin je výhradně Premium tier, Container Apps je podporovaný typ originu). **B** navrhuje prostý veřejný autentizovaný ingress ACA, firemní edge jen jako alternativu po inventuře.
 
-**Lepší A**, kdykoli má organizace povinné WAF/DDoS/geo-filtrování na perimetru nebo požadavek, aby origin nebyl veřejně dosažitelný — u produkčního přístupu k firemním datům spíš pravidlo než výjimka. **Lepší B** v PoC a pilotu, kde Front Door Premium (základní poplatek řádu stovek USD měsíčně) přidává náklad a hop navíc bez měřitelného přínosu při 25 uživatelích. **Riziko horší volby:** veřejně dosažitelný MCP endpoint bez WAF je z definice veřejně adresovatelný, autentizovaný až na aplikační vrstvě a je cílem automatizovaného skenování.
+**Lepší A**, kdykoli má organizace povinné WAF/DDoS/geo-filtrování na perimetru nebo požadavek, aby origin nebyl veřejně dosažitelný – u produkčního přístupu k firemním datům spíš pravidlo než výjimka. **Lepší B** v PoC a pilotu, kde Front Door Premium (základní poplatek řádu stovek USD měsíčně) přidává náklad a hop navíc bez měřitelného přínosu při 25 uživatelích. **Riziko horší volby:** veřejně dosažitelný MCP endpoint bez WAF je z definice veřejně adresovatelný, autentizovaný až na aplikační vrstvě a je cílem automatizovaného skenování.
 
-**Doporučení:** etapovost — pilot bez Front Door (B), produkce s Front Door Premium + Private Link (A). Přechod je konfigurační, ne architektonický, protože gateway o něm nemusí vědět. Doplnit do `02-architektura-reseni.md`.
+**Doporučení:** etapovost – pilot bez Front Door (B), produkce s Front Door Premium + Private Link (A). Přechod je konfigurační, ne architektonický, protože gateway o něm nemusí vědět. Doplnit do `02-architektura-reseni.md`.
 
 ### 4.3 Runtime a MCP SDK
 
-**A** volí TypeScript/Node.js 24: éru B pokrývají `@modelcontextprotocol/server` a `@modelcontextprotocol/fastify` 2.0.0, éru A `@modelcontextprotocol/sdk` 1.30.0 — **dvě paralelní linie SDK**. C#/.NET zamítá s odůvodněním „méně zralé MCP SDK, neověřeno". **B** volí C#/.NET 10 a oficiální C# SDK, ale poctivě dodává, že existence SDK neprokazuje podporu všech verzí, a připnutí nechává na PoC.
+**A** volí TypeScript/Node.js 24: éru B pokrývají `@modelcontextprotocol/server` a `@modelcontextprotocol/fastify` 2.0.0, éru A `@modelcontextprotocol/sdk` 1.30.0 – **dvě paralelní linie SDK**. C#/.NET zamítá s odůvodněním „méně zralé MCP SDK, neověřeno". **B** volí C#/.NET 10 a oficiální C# SDK, ale poctivě dodává, že existence SDK neprokazuje podporu všech verzí, a připnutí nechává na PoC.
 
-**Fakt:** odůvodnění A je nesprávné (§7, A-1). Oficiální C# SDK je na NuGetu v GA verzích 2.0.0–2.2.0 a jeho v2 linie je explicitně zaměřená na `2026-07-28` včetně `server/discover`, bezstavového modelu a automatického fallbacku na `2025-11-25` — pokrývá **obě éry jedním balíčkem**, zatímco A si vytvořila závislost na dvou nezávisle verzovaných liniích a sama si to v ADR-002 zapisuje jako negativní důsledek.
+**Fakt:** odůvodnění A je nesprávné (§7, A-1). Oficiální C# SDK je na NuGetu v GA verzích 2.0.0–2.2.0 a jeho v2 linie je explicitně zaměřená na `2026-07-28` včetně `server/discover`, bezstavového modelu a automatického fallbacku na `2025-11-25` – pokrývá **obě éry jedním balíčkem**, zatímco A si vytvořila závislost na dvou nezávisle verzovaných liniích a sama si to v ADR-002 zapisuje jako negativní důsledek.
 
 **Doporučení:** volbu jazyka rozhoduje standard týmu, ne architekt; zdůvodnění v ADR-002 je ale nutné opravit, protože zamítá C# na základě neplatného tvrzení. Umí-li tým obojí, je C# u tohoto zadání přímější cesta k dual-era gateway; umí-li jen TypeScript, volba A zůstává, jen s jiným odůvodněním a s explicitním rizikem rozjetí dvou SDK linií.
 
 ### 4.4 Autorizační model
 
-**A:** hrubá vrstva Entra app role → tool set, jemná vrstva policy engine s parametrovými constrainty a data scope; deny > allow, specifičtější selektor vyhrává, každé rozhodnutí auditované. **B:** entitlement jako konjunkce sedmi podmínek včetně `rollout membership` a `RuntimeBlock`, s důrazem na **objektovou autorizaci** — právo na konkrétní záznam, nejen na nástroj — a s pravidlem, že tentýž filtr musí platit i pro `search`/`list` a stránkování, a že rozdílná chybová hláška nesmí prozradit existenci záznamu.
+**A:** hrubá vrstva Entra app role → tool set, jemná vrstva policy engine s parametrovými constrainty a data scope; deny > allow, specifičtější selektor vyhrává, každé rozhodnutí auditované. **B:** entitlement jako konjunkce sedmi podmínek včetně `rollout membership` a `RuntimeBlock`, s důrazem na **objektovou autorizaci** – právo na konkrétní záznam, nejen na nástroj – a s pravidlem, že tentýž filtr musí platit i pro `search`/`list` a stránkování, a že rozdílná chybová hláška nesmí prozradit existenci záznamu.
 
 **Rozdíl jde oběma směry.** A má propracovanější jemnou vrstvu (constrainty na hodnoty parametrů, riziková třída, mapování riziko → role). B má explicitně pojmenovaný druhý stupeň a tvrdě říká, že jej nezaručuje ani managed identity, ani samotný Entra login, a že se nelze spoléhat na to, že zafiltruje backend. A tento problém neignoruje, ale nemá pro něj samostatný pojem.
 
@@ -111,49 +111,49 @@ Oba dospěly ke stejnému závěru (bez DCR). Rozdíl je v tom, jak daleko došl
 
 **Kdo má pravdu:** A. Konfigurace je dokumentovaná první stranou, a to přímo ve zdroji, který B sám cituje jako S11 (Anthropic, „Authentication for connectors"). Ten obsahuje explicitní poznámku o Entra ID, Application ID URI, ověřené doméně i o chybě `AADSTS9010010`. B zdroj otevřel, ale pasáž minul.
 
-**Riziko horší volby:** B drží otevřenou architektonickou větev (broker), která by podle jeho vlastního textu znemožnila OBO — a tím i všechny nástroje vyžadující uživatelský kontext v backendu. To je velká větev otevřená kvůli nedohledané poznámce.
+**Riziko horší volby:** B drží otevřenou architektonickou větev (broker), která by podle jeho vlastního textu znemožnila OBO – a tím i všechny nástroje vyžadující uživatelský kontext v backendu. To je velká větev otevřená kvůli nedohledané poznámce.
 
-**Doporučení:** základ A. Z B převzít dvě věci: (1) pravidlo, že **ChatGPT může používat callback-specific i stabilní redirect URI a nesmí se hardcodovat jediná historická varianta** — A to má jen jako TODO; (2) formulaci, že broker není runtime fallback, ale rozhodovací brána.
+**Doporučení:** základ A. Z B převzít dvě věci: (1) pravidlo, že **ChatGPT může používat callback-specific i stabilní redirect URI a nesmí se hardcodovat jediná historická varianta** – A to má jen jako TODO; (2) formulaci, že broker není runtime fallback, ale rozhodovací brána.
 
 ### 4.6 Sandboxing skillů
 
 Oba zakazují kód; liší se v tom, co je ještě povolené. **A** povoluje deklarativní `transform` v JSONata/JMESPath. **B** povoluje jen pevné enum/field mapování a explicitně zakazuje „spustitelný šablonovací jazyk".
 
-**Lepší A**, když je skutečně potřeba přemapovat vnořené struktury nebo normalizovat tvar odpovědi. **Lepší B** vždy, když má být povrch nástroje auditovatelný doménovým vlastníkem dat, který JSONata neumí číst: JSONata je sice Turing-neúplná, ale má funkce, `$map`/`$reduce` a dokáže spotřebovat netriviální CPU — je to výrazový jazyk vyhodnocovaný v procesu gateway nad **nedůvěryhodnými daty z backendu**. **Riziko:** DoS přes patologický výraz nad velkou odpovědí a — vážněji — schválení skillu, kterému reviewer nerozumí, takže projektuje víc polí, než si myslí.
+**Lepší A**, když je skutečně potřeba přemapovat vnořené struktury nebo normalizovat tvar odpovědi. **Lepší B** vždy, když má být povrch nástroje auditovatelný doménovým vlastníkem dat, který JSONata neumí číst: JSONata je sice Turing-neúplná, ale má funkce, `$map`/`$reduce` a dokáže spotřebovat netriviální CPU – je to výrazový jazyk vyhodnocovaný v procesu gateway nad **nedůvěryhodnými daty z backendu**. **Riziko:** DoS přes patologický výraz nad velkou odpovědí a – vážněji – schválení skillu, kterému reviewer nerozumí, takže projektuje víc polí, než si myslí.
 
-**Doporučení:** `transform` ponechat, ale doplnit tři mantinely z ducha B: tvrdý limit na dobu vyhodnocení a velikost vstupu; **povinný `outputSchema` jako kontrakt** — co mu neodpovídá, je chyba, ne prošlá data (B to má jako `OUTPUT_INVALID`); allowlist povolených funkcí. Do `07` §7 a do validátoru manifestu.
+**Doporučení:** `transform` ponechat, ale doplnit tři mantinely z ducha B: tvrdý limit na dobu vyhodnocení a velikost vstupu; **povinný `outputSchema` jako kontrakt** – co mu neodpovídá, je chyba, ne prošlá data (B to má jako `OUTPUT_INVALID`); allowlist povolených funkcí. Do `07` §7 a do validátoru manifestu.
 
-### 4.7 Model auditu a konzistence zápisu — největší mezera návrhu A
+### 4.7 Model auditu a konzistence zápisu – největší mezera návrhu A
 
 **A** má hash-chained dual-sink audit: `prevHash`/`hash`, synchronní zápis do outboxu, asynchronní doručení do Log Analytics a WORM Blobu, denní checkpoint, nezávislý verifikační job. To je tamper-evidence, kterou B nemá.
 
 **B** má naopak něco, co A nemá: **transakční model provedení volání**. Čtyři transakce (T1 přijetí s lease → T2 admission a dispatch → T3 dokončení → T4 export), stav `Accepted` uložený trvale **před** jakýmkoli efektem v backendu, stav `UnknownOutcome` pro ztracenou odpověď po odeslání zápisu, `downstream_idempotency_key` uložený už v T1, čtyři pojmenované režimy dohledání (`manual`, `workload_status`, `user_status`, `none`), privátní reconcile API s `If-Match` a povinným `evidenceRef`, a pravidlo, že `Cancelled` nikdy nesmí znamenat domněnku, že zrušení HTTP zrušilo backend.
 
-Stavový automat A končí u `TimedOut` jako terminálního stavu. Chybová tabulka A sice uživateli správně říká „operace mohla proběhnout — ověř stav, než ji zopakuješ", ale **není kam ten stav zapsat, kdo ho má dohledat, ani podle čeho**. Idempotency cache v Redis řeší opakování téhož požadavku, neřeší nejistotu o efektu. **Riziko:** duplicitní zápis do produkčního systému, nebo — horší — uživateli oznámený neúspěch u operace, která proběhla. V agentním prostředí s automatickými retry je to nejdražší třída incidentu a A sama to tak v ADR-016 pojmenovává, aniž pro to má mechanismus.
+Stavový automat A končí u `TimedOut` jako terminálního stavu. Chybová tabulka A sice uživateli správně říká „operace mohla proběhnout – ověř stav, než ji zopakuješ", ale **není kam ten stav zapsat, kdo ho má dohledat, ani podle čeho**. Idempotency cache v Redis řeší opakování téhož požadavku, neřeší nejistotu o efektu. **Riziko:** duplicitní zápis do produkčního systému, nebo – horší – uživateli oznámený neúspěch u operace, která proběhla. V agentním prostředí s automatickými retry je to nejdražší třída incidentu a A sama to tak v ADR-016 pojmenovává, aniž pro to má mechanismus.
 
-**Doporučení — nejdůležitější položka posudku.** Do `06-stavova-logika-a-workflow.md` (automat 3) doplnit: trvalý stav `Accepted` zapsaný před voláním downstream, s lease; terminální `UnknownOutcome` a přechody `ReconciledSucceeded`/`ReconciledFailed`; `downstreamIdempotencyKey` uložený při přijetí, ne generovaný až při volání; reconcile endpoint a runbook (`08` §6) s povinným důkazem od operátora. Zbytek auditního modelu A je silnější než B a zůstává.
+**Doporučení – nejdůležitější položka posudku.** Do `06-stavova-logika-a-workflow.md` (automat 3) doplnit: trvalý stav `Accepted` zapsaný před voláním downstream, s lease; terminální `UnknownOutcome` a přechody `ReconciledSucceeded`/`ReconciledFailed`; `downstreamIdempotencyKey` uložený při přijetí, ne generovaný až při volání; reconcile endpoint a runbook (`08` §6) s povinným důkazem od operátora. Zbytek auditního modelu A je silnější než B a zůstává.
 
 ### 4.8 Úložiště: Cosmos + Redis versus SQL + Blob
 
 **A:** Cosmos DB for NoSQL (session consistency, change feed jako invalidační kanál) + Managed Redis. **B:** Azure SQL (invocation, audit, outbox, pointer, runtime blocks) + Blob pro neměnné katalogové balíčky a oddělený Blob pro audit archiv, bez Redisu.
 
-**Důvod:** A optimalizuje latenci `tools/list` a chce nativní invalidaci. B optimalizuje **transakčnost** — model T1–T4 vyžaduje stav invokace, auditní událost a outbox v jedné transakci, což relační databáze umí a dvojice Cosmos + Redis sama o sobě ne. **Lepší A** při vysokém objemu čtení katalogu, více regionech a týmu se zkušeností s Cosmos; **lepší B** vždy, když jsou v katalogu zápisové nástroje. **Riziko:** A provozuje dvě datové technologie a přesto nemá pojmenovanou transakční hranici, kterou pro zápisy potřebuje.
+**Důvod:** A optimalizuje latenci `tools/list` a chce nativní invalidaci. B optimalizuje **transakčnost** – model T1–T4 vyžaduje stav invokace, auditní událost a outbox v jedné transakci, což relační databáze umí a dvojice Cosmos + Redis sama o sobě ne. **Lepší A** při vysokém objemu čtení katalogu, více regionech a týmu se zkušeností s Cosmos; **lepší B** vždy, když jsou v katalogu zápisové nástroje. **Riziko:** A provozuje dvě datové technologie a přesto nemá pojmenovanou transakční hranici, kterou pro zápisy potřebuje.
 
-**Doporučení:** primární volbu A neměnit — Cosmos umí transakční batch v rámci jedné logické partition, což pro dvojici `invocation` + `auditOutbox` se stejným `tenantId` stačí. Ale je nutné to v `04-datova-architektura.md` **explicitně napsat jako požadavek**, ne předpokládat. Kdyby to nestačilo, je Azure SQL podle B lepší a A už v ADR-009 rovnocennou relační alternativu uvádí.
+**Doporučení:** primární volbu A neměnit – Cosmos umí transakční batch v rámci jedné logické partition, což pro dvojici `invocation` + `auditOutbox` se stejným `tenantId` stačí. Ale je nutné to v `04-datova-architektura.md` **explicitně napsat jako požadavek**, ne předpokládat. Kdyby to nestačilo, je Azure SQL podle B lepší a A už v ADR-009 rovnocennou relační alternativu uvádí.
 
-### 4.9 Pořadí rolloutu — kdy se poprvé testuje skutečný klient
+### 4.9 Pořadí rolloutu – kdy se poprvé testuje skutečný klient
 
-**A:** Fáze 0 je lokální PoC na stdio transportu s docker compose, mock APIM a fake katalogem; exit kritéria Gate 0 jsou conformance harness, autorizační matice, verifikace hash chainu a reprodukovatelný `docker compose up`. **Skutečný Claude ani ChatGPT v Gate 0 nefigurují** — první reálné připojení je až v pilotu na Azure.
+**A:** Fáze 0 je lokální PoC na stdio transportu s docker compose, mock APIM a fake katalogem; exit kritéria Gate 0 jsou conformance harness, autorizační matice, verifikace hash chainu a reprodukovatelný `docker compose up`. **Skutečný Claude ani ChatGPT v Gate 0 nefigurují** – první reálné připojení je až v pilotu na Azure.
 
 **B:** samostatná etapa 0 „inventura a interoperability spike" s podmínkou ukončení „oba klienti na jedné test URL; per-user token; správné aud/scope; odebrání přístupu". Teprve pak lokální PoC. B navíc upozorňuje, že cloudový Claude/ChatGPT nemůže volat `localhost` vývojáře a že je potřeba schválený dočasný HTTPS endpoint nebo dev Azure host.
 
-**Kdo má pravdu:** B, jednoznačně. Největší nejistoty projektu jsou (1) kterou éru protokolu skutečně mluví produkční konektory a (2) zda OAuth tok proti Entra projde v tomto konkrétním tenantu. Obojí je levné ověřit a drahé objevit pozdě; A je odkládá za bránu, která je ověřuje jen proti vlastnímu conformance harnessu, tedy proti vlastnímu předpokladu. **Riziko:** A projde Gate 0 zeleně a v pilotu zjistí, že `resource` proti Entra selhává kvůli neověřené doméně — organizační úkol na týdny, který A sama označuje jako blokující předpoklad A02. Objevit to v pilotu znamená zastavený pilot.
+**Kdo má pravdu:** B, jednoznačně. Největší nejistoty projektu jsou (1) kterou éru protokolu skutečně mluví produkční konektory a (2) zda OAuth tok proti Entra projde v tomto konkrétním tenantu. Obojí je levné ověřit a drahé objevit pozdě; A je odkládá za bránu, která je ověřuje jen proti vlastnímu conformance harnessu, tedy proti vlastnímu předpokladu. **Riziko:** A projde Gate 0 zeleně a v pilotu zjistí, že `resource` proti Entra selhává kvůli neověřené doméně – organizační úkol na týdny, který A sama označuje jako blokující předpoklad A02. Objevit to v pilotu znamená zastavený pilot.
 
 **Doporučení:** do `08` §9 vložit **Gate −1: interoperability spike** před Fázi 0, s exit kritérii B: oba klienti na jedné dočasné HTTPS URL, zaznamenaná skutečná protokolová verze každého z nich, per-user token s ověřenými `aud`/`scp`/`tid`/`oid`, ověřené odebrání přístupu. Výhradně syntetická data.
 
 ---
 
-## 5. Co má návrh B a návrh A ne — doporučení k doplnění
+## 5. Co má návrh B a návrh A ne – doporučení k doplnění
 
 1. **Business kontext a mapa případů použití.** B má kapitolu `00-business-kontext.md` (uživatel, potřeba, přínos, cesta informace, use case BU-01 až BU-06, scénář krok za krokem, tabulka „co se stane, když to nejde", kritéria úspěchu pilotu) plus tři diagramy. A nemá nic. → Nový `00b-business-kontext.md`, nebo kapitola na začátek `01`. Bez toho návrh nelze předložit vlastníkovi procesu ani sponzorovi.
 2. **`UnknownOutcome` a reconciliation workflow** (§4.7). → `06` automat 3, `04` (`downstreamIdempotencyKey`, `reconciliationMode`), `08` §6 runbook.
@@ -163,7 +163,7 @@ Stavový automat A končí u `TimedOut` jako terminálního stavu. Chybová tabu
 6. **Gate −1 interoperability spike** (§4.9). → `08` §9.
 7. **Tabulka návrhových parametrů pro PoC i produkci.** B má 23 pojmenovaných parametrů (`REQUEST_DEADLINE_MS`, `MAX_REQUEST_BYTES`, `CONNECTOR_TIMEOUT_MS`, lease doby, prahy audit backlogu…) se dvěma sloupci hodnot a smyslem každého. A je má roztroušené a často jako TODO. → Sjednotit do jedné tabulky v `08` §7.
 8. **Akceptační matice testů.** B má C01–C21 s očekávaným výsledkem. → Doplnit do `08` §9, minimálně C04 (uživatel A žádá objekt B), C08 (20 paralelních zápisů se stejným klíčem), C09 (backend potvrdil, gateway ztratila odpověď), C19, C20.
-9. **Varování před per-replica rate limitem.** B upozorňuje, že uživatelský limit definovaný per repliku se škálováním násobí. A problém nemá (sdílený Redis bucket), ale nikde to neříká — čtenář, který limit implementuje jinak, past nevidí. → Jedna věta do `08` §7.
+9. **Varování před per-replica rate limitem.** B upozorňuje, že uživatelský limit definovaný per repliku se škálováním násobí. A problém nemá (sdílený Redis bucket), ale nikde to neříká – čtenář, který limit implementuje jinak, past nevidí. → Jedna věta do `08` §7.
 10. **Oddělené identity pro pět rolí systému** (`gateway-runtime`, `audit-worker`, `catalog-publisher`, `catalog-admin`, `infrastructure-deployer`) s invariantem „publisher nečte business data, runtime nemění katalog, worker neaktivuje release". → `07` §8.
 11. **Editovatelná topologie (Draw.io) a offline atlas** pro handover internímu IT. → Volitelné, zvážit u finální verze.
 
@@ -172,9 +172,9 @@ Stavový automat A končí u `TimedOut` jako terminálního stavu. Chybová tabu
 ## 6. Co má návrh A a návrh B ne
 
 1. **Doložená Entra konfigurace** včetně `AADSTS9010010`, tvaru `https://` Application ID URI, pořadí `requestedAccessTokenVersion: 2` a požadavku na ověřenou doménu. B to má jako otevřenou bránu. Nejcennější jednotlivá věc v návrhu A.
-2. **Hash-chained tamper-evidence auditu** s denním checkpointem a nezávislou verifikací. B má append-only a WORM — odolnost proti smazání, ne proti úpravě.
+2. **Hash-chained tamper-evidence auditu** s denním checkpointem a nezávislou verifikací. B má append-only a WORM – odolnost proti smazání, ne proti úpravě.
 3. **Model hrozeb STRIDE** s 20 pojmenovanými hrozbami, mitigacemi a reziduálním rizikem.
-4. **Pokrytí novinek revize `2026-07-28`, které B vůbec nezmiňuje:** `x-mcp-header` / `Mcp-Param-*` (zrcadlení parametrů nástroje do HTTP hlaviček — klient to **MUST** podporovat, server **MUST** validovat shodu hlavička↔tělo a při neshodě vrátit `-32020`), MRTR / `InputRequiredResult` / `resultType: "input_required"` a `subscriptions/listen` jako náhrada GET streamu. A navíc identifikuje CRLF injection přes `Mcp-Param-*` a omezuje `x-mcp-header` jen na `region`. **Věcná mezera B:** nedostatečná validace hlavička↔tělo je přesně ta zranitelnost, před níž spec varuje — zprostředkovatel směruje podle hlavičky, server vykoná podle těla.
+4. **Pokrytí novinek revize `2026-07-28`, které B vůbec nezmiňuje:** `x-mcp-header` / `Mcp-Param-*` (zrcadlení parametrů nástroje do HTTP hlaviček – klient to **MUST** podporovat, server **MUST** validovat shodu hlavička↔tělo a při neshodě vrátit `-32020`), MRTR / `InputRequiredResult` / `resultType: "input_required"` a `subscriptions/listen` jako náhrada GET streamu. A navíc identifikuje CRLF injection přes `Mcp-Param-*` a omezuje `x-mcp-header` jen na `region`. **Věcná mezera B:** nedostatečná validace hlavička↔tělo je přesně ta zranitelnost, před níž spec varuje – zprostředkovatel směruje podle hlavičky, server vykoná podle těla.
 5. **Multi-workspace model** (per-workspace katalog, limity, `pinnedVersion`) včetně zdůvodnění, proč workspace nemá vlastní audience.
 6. **Povinný server-side `confirm`** vázaný na `destructiveHint` nebo `riskTier ∈ {high, critical}`, nezávislý na klientském UX; B serverovou potvrzovací bránu nemá.
 7. **Riziková klasifikace nástrojů (`riskTier`)** a mapování riziko → role, řídící i pořadí uvolňování zápisů.
@@ -187,9 +187,9 @@ Stavový automat A končí u `TimedOut` jako terminálního stavu. Chybová tabu
 
 Ověřeno proti primárním zdrojům 2026-09-17.
 
-### Návrh A — 3 doložené chyby
+### Návrh A – 3 doložené chyby
 
-**A-1. ADR-002: „C#/.NET zamítnuto — méně zralé MCP SDK, neověřeno v době rozhodnutí."**
+**A-1. ADR-002: „C#/.NET zamítnuto – méně zralé MCP SDK, neověřeno v době rozhodnutí."**
 Nesprávné. Oficiální C# SDK je na NuGetu jako balíček `ModelContextProtocol` v GA verzích **2.0.0, 2.1.0 a 2.2.0**; jeho v2 linie je podle release notes „designed for alignment with the 2026-07-28 MCP specification release" a implementuje `server/discover`, bezstavový model, per-request metadata a automatický fallback na `2025-11-25`. Pokrývá obě éry jedním balíčkem, zatímco A si u Node.js zvolila dvě paralelně verzované linie a v témže ADR to uvádí jako negativní důsledek.
 *Zdroje:* `api.nuget.org/v3-flatcontainer/modelcontextprotocol/index.json`; `github.com/modelcontextprotocol/csharp-sdk/releases`.
 
@@ -202,7 +202,7 @@ Nesprávné. Specifikace `2025-11-25`, Session Management: *„A server using th
 *Zdroj:* `modelcontextprotocol.io/specification/2025-11-25/basic/transports`.
 *Dopad:* zbytečná komponenta v kritické cestě a zbytečný tlak na Premium ingress.
 
-### Návrh B — 1 doložená chyba
+### Návrh B – 1 doložená chyba
 
 **B-1. `07-zdroje-a-rozhodnuti.md`, rozpor R01: „přímá kompatibilita [Entra ID s MCP `resource` parametrem] není touto dokumentací prokázaná."**
 Tvrzení o stavu důkazů je nesprávné, a to vůči zdroji, který B sám uvádí jako S11. Stránka Anthropic „Authentication for connectors" obsahuje explicitní poznámku: *„If your authorization server is Microsoft Entra ID, you must also register the MCP server URL as an Application ID URI on your Entra app registration, or the token request fails with `AADSTS9010010`"*, spolu s upozorněním, že Entra takovou URL přijme jen na doméně ověřené tenantem, takže host typu `*.azurewebsites.net` vyžaduje nejdřív vlastní doménu. Funkční konfigurace i přesný režim selhání jsou tedy dokumentované první stranou.
@@ -215,14 +215,14 @@ Aby bylo srovnání poctivé, dalších jedenáct sporných tvrzení B obstálo:
 
 ### Společné slepé místo obou návrhů
 
-Ani jeden nezmiňuje **Skills over MCP** — pracovní skupinu MCP a návrh rozšíření SEP-2640 („Skills Extension", Resources-based, Extensions Track), ke dni posudku ve stavu *In Review*, který řeší přesně to, co je v zadání pod slovem „skills": jak se strukturované pracovní instrukce objevují, distribuují a konzumují přes MCP. Oba nezávisle zvolily vlastní řešení přes nástroje (`skills_list`/`skills_get` u B, skill nástroje u A), což je dnes správné — rozšíření není ratifikované. Ale ani jeden neuvádí, že nativní mechanismus vzniká, a tedy nemá plán, co se svým řešením udělat, až vznikne. **Doporučení pro oba:** doplnit jako sledovanou položku a jako kritérium při návrhu tvaru skill manifestu, aby byl převeditelný.
+Ani jeden nezmiňuje **Skills over MCP** – pracovní skupinu MCP a návrh rozšíření SEP-2640 („Skills Extension", Resources-based, Extensions Track), ke dni posudku ve stavu *In Review*, který řeší přesně to, co je v zadání pod slovem „skills": jak se strukturované pracovní instrukce objevují, distribuují a konzumují přes MCP. Oba nezávisle zvolily vlastní řešení přes nástroje (`skills_list`/`skills_get` u B, skill nástroje u A), což je dnes správné – rozšíření není ratifikované. Ale ani jeden neuvádí, že nativní mechanismus vzniká, a tedy nemá plán, co se svým řešením udělat, až vznikne. **Doporučení pro oba:** doplnit jako sledovanou položku a jako kritérium při návrhu tvaru skill manifestu, aby byl převeditelný.
 *Zdroj:* `modelcontextprotocol.io/community/working-groups/skills-over-mcp`.
 
 ---
 
 ## 8. Závěr a doporučení
 
-**Základem vzít návrh A.** Rozhoduje hloubka tam, kde je chyba nejdražší a zpětně nejhůř opravitelná: doložená Entra/OAuth konfigurace včetně přesných režimů selhání, model hrozeb, tamper-evidence auditu, pokrytí novinek revize `2026-07-28` včetně bezpečnostně relevantního `x-mcp-header`, a provozní vrstva (SLO, error budget, runbooky, handover). Návrh B je v těchto místech buď obecnější, nebo — u Entra — otevřený tam, kde odpověď existuje.
+**Základem vzít návrh A.** Rozhoduje hloubka tam, kde je chyba nejdražší a zpětně nejhůř opravitelná: doložená Entra/OAuth konfigurace včetně přesných režimů selhání, model hrozeb, tamper-evidence auditu, pokrytí novinek revize `2026-07-28` včetně bezpečnostně relevantního `x-mcp-header`, a provozní vrstva (SLO, error budget, runbooky, handover). Návrh B je v těchto místech buď obecnější, nebo – u Entra – otevřený tam, kde odpověď existuje.
 
 **Z návrhu B převzít jedenáct věcí z §5.** Tři z nich jsou podmínkou produkčního nasazení, ne vylepšením:
 
@@ -230,7 +230,7 @@ Ani jeden nezmiňuje **Skills over MCP** — pracovní skupinu MCP a návrh roz�
 2. **Gate −1: interoperability spike s oběma skutečnými klienty před vším ostatním** (§4.9).
 3. **Objektová autorizace jako pojmenovaný druhý stupeň** včetně `list`/`search` a stránkování (§4.4).
 
-Dále doporučuji převzít **bezstavovou obsluhu legacy éry** (§4.1) — zjednodušuje návrh, ruší jednu komponentu a opravuje chybu A-3 — a **business kontext** (§5 bod 1), bez kterého se návrh nedá předložit sponzorovi. A **opravit v A tři faktické chyby** podle §7.
+Dále doporučuji převzít **bezstavovou obsluhu legacy éry** (§4.1) – zjednodušuje návrh, ruší jednu komponentu a opravuje chybu A-3 – a **business kontext** (§5 bod 1), bez kterého se návrh nedá předložit sponzorovi. A **opravit v A tři faktické chyby** podle §7.
 
 ### Co nelze rozhodnout technicky a musí rozhodnout zákazník
 
@@ -243,4 +243,4 @@ Dále doporučuji převzít **bezstavovou obsluhu legacy éry** (§4.1) — zjed
 
 ---
 
-**Poznámka k rozsahu posudku.** Posuzovány byly textové dokumenty obou návrhů, diagramy jako zdrojové soubory a u návrhu B i adresáře `kontrakty/` a `validace/`. Nebyl proveden zásah do návrhu B ani do jiných souborů návrhu A. Kde se tvrdí, že návrh B něco neobsahuje, znamená to „v posuzovaných souborech jsem to nenašel" — ne „je to špatně".
+**Poznámka k rozsahu posudku.** Posuzovány byly textové dokumenty obou návrhů, diagramy jako zdrojové soubory a u návrhu B i adresáře `kontrakty/` a `validace/`. Nebyl proveden zásah do návrhu B ani do jiných souborů návrhu A. Kde se tvrdí, že návrh B něco neobsahuje, znamená to „v posuzovaných souborech jsem to nenašel" – ne „je to špatně".

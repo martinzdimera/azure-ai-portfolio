@@ -1,11 +1,11 @@
 openapi: 3.1.0
 info:
-  title: MCP-Azure Gateway — administrativní a webhook API
+  title: MCP-Azure Gateway – administrativní a webhook API
   version: "1.0.0"
   description: >-
     Formální kontrakt pro administrativní, health a discovery endpointy gateway,
     přesně dle 05-api-a-protokoly.md §2 (tabulka HTTP povrchu). CI validuje tento
-    soubor proti té tabulce — rozchod mezi nimi shodí build (viz README.md v tomto
+    soubor proti té tabulce – rozchod mezi nimi shodí build (viz README.md v tomto
     adresáři a 08-provoz-observabilita-rollout.md §8).
 
     POST /mcp[/{workspaceSlug}] (a odpovídající GET/DELETE pro éru A) zde záměrně
@@ -14,7 +14,7 @@ info:
     HTTP cesta/metoda jako u REST zdrojů, které OpenAPI modeluje. Jeho kontrakt
     dávají dohromady MCP specifikace (JSON-RPC obálka a chybová taxonomie, viz
     05-api-a-protokoly.md §3) a schéma jednotlivých nástrojů v katalogu
-    (inputSchema/outputSchema, viz skill-manifest.schema.json) — ne jeden statický
+    (inputSchema/outputSchema, viz skill-manifest.schema.json) – ne jeden statický
     OpenAPI dokument, který by musel být přegenerován při každé změně katalogu.
 servers:
   - url: https://mcp.contoso.com
@@ -59,7 +59,7 @@ paths:
         "403":
           $ref: '#/components/responses/Forbidden'
         "409":
-          description: Konflikt pointeru — jiná publikace mezitím activePointer změnila.
+          description: Konflikt pointeru – jiná publikace mezitím activePointer změnila.
           content:
             application/json:
               schema:
@@ -108,7 +108,7 @@ paths:
       operationId: receiveGithubWebhook
       summary: Přijme GitHub App webhook (push/release na skill repozitáři)
       description: >-
-        Autentizace výhradně přes HMAC SHA-256 podpis, ne Bearer token —
+        Autentizace výhradně přes HMAC SHA-256 podpis, ne Bearer token –
         endpoint volá GitHub, ne uživatel/klient MCP.
       security:
         - githubHmac: []
@@ -172,7 +172,7 @@ paths:
     get:
       tags: [health]
       operationId: getReadiness
-      summary: Readiness probe — stav závislostí (Cosmos, Redis, JWKS cache)
+      summary: Readiness probe – stav závislostí (Cosmos, Redis, JWKS cache)
       security: []
       responses:
         "200":
@@ -215,7 +215,7 @@ paths:
           schema: { type: string }
       responses:
         "200":
-          description: PRM dokument (stejné resource jako výchozí, jiné scopes_supported/resource_documentation — viz K1).
+          description: PRM dokument (stejné resource jako výchozí, jiné scopes_supported/resource_documentation – viz K1).
           content:
             application/json:
               schema:
@@ -300,7 +300,7 @@ components:
         resource:
           type: string
           format: uri
-          description: "Kanonická URL MCP serveru — K1: vždy https://mcp.contoso.com/mcp, i na per-workspace cestě."
+          description: "Kanonická URL MCP serveru – K1: vždy https://mcp.contoso.com/mcp, i na per-workspace cestě."
         authorization_servers:
           type: array
           items: { type: string, format: uri }
